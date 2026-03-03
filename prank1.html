@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚠️ SYSTEM CRITICAL ERROR ⚠️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #000;
+            color: #f00;
+            font-family: 'Courier Prime', monospace;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        /* ===== STROBE LIGHT EFFECT (KELIPAN) ===== */
+        .strobe-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            animation: strobe 0.1s infinite;
+            display: none; /* Muncul setelah klik */
+        }
+
+        @keyframes strobe {
+            0% { background: #f00; opacity: 0.2; }
+            50% { background: #000; opacity: 1; }
+            100% { background: #00f; opacity: 0.2; }
+        }
+
+        /* ===== WARNING BOX ===== */
+        #warning-box {
+            border: 5px solid #f00;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.9);
+            box-shadow: 0 0 50px #f00;
+            z-index: 100;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #warning-box:hover { transform: scale(1.05); }
+
+        h1 { font-size: 50px; margin-bottom: 20px; text-shadow: 0 0 10px #f00; }
+        p { font-size: 20px; line-height: 1.6; }
+
+        /* ===== FALLING TEXT (MATRIX STYLE) ===== */
+        #matrix-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            z-index: -2;
+        }
+
+        /* ===== ERROR POPUPS ===== */
+        .popup {
+            position: absolute;
+            width: 300px;
+            padding: 15px;
+            background: #eee;
+            color: #000;
+            border: 2px solid #555;
+            box-shadow: 5px 5px 0 #000;
+            font-family: "MS Sans Serif", Arial;
+            z-index: 200;
+            display: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #ccc;
+            margin-top: 10px;
+            position: relative;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: blue;
+            transition: 0.5s;
+        }
+
+        #loading-screen {
+            position: fixed;
+            inset: 0;
+            background: black;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-danger {
+            margin-top: 20px;
+            padding: 10px 30px;
+            background: #f00;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loading-screen">
+        <h2 style="color: white; margin-bottom: 20px;">SYSTEM DIAGNOSTIC REQUIRED</h2>
+        <button class="btn-danger" onclick="startPrank()">RUN ANALYSIS</button>
+    </div>
+
+    <div class="strobe-bg" id="strobe"></div>
+    <canvas id="matrix-canvas"></canvas>
+
+    <div id="warning-box">
+        <h1>⚠️ YOUR SYSTEM IS INFECTED ⚠️</h1>
+        <p id="status-text">Scanning for malware...</p>
+        <div class="progress-bar"><div class="progress-fill" id="fill"></div></div>
+        <p style="margin-top: 20px; font-weight: bold; color: yellow;" id="action-text"></p>
+    </div>
+
+    <div id="p1" class="popup" style="top:10%; left:10%;"><b>Error 0x00021</b><br>Deleting C:/Windows/System32...</div>
+    <div id="p2" class="popup" style="top:50%; right:10%;"><b>Security Breach</b><br>Accessing Private Photos...</div>
+    <div id="p3" class="popup" style="bottom:20%; left:30%;"><b>Alert</b><br>Sending IP Address to DarkWeb...</div>
+
+    <audio id="alarm" loop>
+        <source src="https://www.soundjay.com/buttons/sounds/beep-01a.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function startPrank() {
+            // Hilangkan loading screen
+            document.getElementById('loading-screen').style.display = 'none';
+            
+            // Nyalakan efek kelipan
+            document.getElementById('strobe').style.display = 'block';
+            
+            // Nyalakan alarm
+            document.getElementById('alarm').play();
+
+            // Mulai Matrix
+            initMatrix();
+
+            // Simulasi Progres
+            let fill = document.getElementById('fill');
+            let status = document.getElementById('status-text');
+            let action = document.getElementById('action-text');
+            let width = 0;
+
+            let interval = setInterval(() => {
+                width += Math.random() * 5;
+                if (width >= 100) {
+                    width = 100;
+                    clearInterval(interval);
+                    status.innerText = "VIRUS INFILTRATION COMPLETE!";
+                    action.innerText = "PREPARING HARD DRIVE FORMAT...";
+                    triggerPopups();
+                }
+                fill.style.width = width + "%";
+            }, 200);
+
+            // Ganti-ganti teks status
+            const logs = [
+                "Bypassing Firewall...",
+                "Downloading 'Trojan.Rakha.exe'...",
+                "Accessing Webcam...",
+                "Stealing Browser Cookies...",
+                "Uploading Personal Data to Server: 192.168.1.1"
+            ];
+            let i = 0;
+            setInterval(() => {
+                if (width < 100) {
+                    status.innerText = logs[i % logs.length];
+                    i++;
+                }
+            }, 800);
+        }
+
+        function triggerPopups() {
+            let pops = document.querySelectorAll('.popup');
+            pops.forEach((p, index) => {
+                setTimeout(() => {
+                    p.style.display = 'block';
+                    // Getar popup
+                    setInterval(() => {
+                        p.style.marginLeft = Math.random() * 10 + "px";
+                        p.style.marginTop = Math.random() * 10 + "px";
+                    }, 50);
+                }, index * 1000);
+            });
+        }
+
+        function initMatrix() {
+            const canvas = document.getElementById('matrix-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const chars = "010101RAKHA010101ERROR";
+            const fontSize = 16;
+            const columns = canvas.width / fontSize;
+            const drops = Array(Math.floor(columns)).fill(1);
+
+            function draw() {
+                ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = "#f00";
+                ctx.font = fontSize + "px monospace";
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars[Math.floor(Math.random() * chars.length)];
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                    drops[i]++;
+                }
+            }
+            setInterval(draw, 50);
+        }
+
+        // Mencegah F12 atau Klik Kanan agar susah dimatikan (opsional untuk prank)
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.onkeydown = function(e) {
+            if (e.keyCode == 123) return false; // F12
+        }
+    </script>
+</body>
+</html>
